@@ -1,0 +1,24 @@
+name: Mantener Render activo
+
+on:
+  schedule:
+    # Consulta /actuator/health cada 10 minutos para evitar que el servicio gratuito de Render duerma
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar /actuator/health en Render
+        env:
+          HEALTH_URL: ${{ vars.RENDER_HEALTH_URL }}
+        run: |
+          if [ -z "$HEALTH_URL" ]; then
+            echo "RENDER_HEALTH_URL aún no está configurado en Settings > Secrets and variables > Actions > Variables."
+            exit 0
+          fi
+          echo "Consultando $HEALTH_URL..."
+          curl -fsS --retry 2 --max-time 60 "$HEALTH_URL"
+          echo ""
+          echo "Backend activo correctamente."

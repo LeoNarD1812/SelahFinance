@@ -18,7 +18,7 @@ class MovimientoTile extends StatelessWidget {
     final signo = m.tipo.esEntrada ? '+' : '−';
     return ListTile(
       onTap: onTap,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       leading: CircleAvatar(
         backgroundColor: m.tipo.color.withValues(alpha: 0.14),
         child: Icon(m.tipo.icono, color: m.tipo.color, size: 20),

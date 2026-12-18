@@ -1,45 +1,48 @@
 import 'package:flutter/material.dart';
 
-/// Paleta tomada del prototipo HTML (valores OKLCH convertidos a sRGB).
-/// Azul petróleo = confianza/orden · Crema cálido = calma · Terracota = mayordomía.
+/// Paleta moderna aireada con acentos pastel suaves y alto contraste en texto.
 abstract final class AppColors {
-  static const primario = Color(0xFF0B3B4A);
-  static const primarioOscuro = Color(0xFF002F3E);
-  static const fondo = Color(0xFFF6F1EB);
-  static const superficie = Color(0xFFFEFBF9);
-  static const texto = Color(0xFF1C140C);
-  static const textoSecundario = Color(0xFF5C5752);
-  static const textoTenue = Color(0xFF847F7A);
-  static const borde = Color(0xFFDCD6D1);
-  static const chip = Color(0xFFEBE7E2);
+  static const primario = Color(0xFF161922);
+  static const primarioOscuro = Color(0xFF0C0E14);
+  static const fondo = Color(0xFFF3F6FB);
+  static const superficie = Color(0xFFFFFFFF);
+  static const brilloDurazno = Color(0xFFFFE5D4);
+  static const brilloAzul = Color(0xFFDCE7FF);
+  static const acentoAzul = Color(0xFF5D6FE2);
 
-  // Mayordomía (diezmos y ofrendas)
-  static const terracota = Color(0xFFA96655);
-  static const terracotaTinte = Color(0xFFF1D8D1);
-  static const terracotaOscuro = Color(0xFF472218);
+  static const texto = Color(0xFF141824);
+  static const textoSecundario = Color(0xFF667085);
+  static const textoTenue = Color(0xFF98A2B3);
+  static const borde = Color(0xFFE4ECF6);
+  static const chip = Color(0xFFEEF2F8);
+
+  // Mayordomía (diezmos y ofrendas): tono durazno luminoso
+  static const terracota = Color(0xFFDC764C);
+  static const terracotaTinte = Color(0xFFFFECE0);
+  static const terracotaOscuro = Color(0xFF4F2415);
 
   // Tipos de movimiento
-  static const ingreso = Color(0xFF36884D);
-  static const gasto = Color(0xFF332D26);
-  static const pagoDeuda = Color(0xFF4D5660);
+  static const ingreso = Color(0xFF16A36E);
+  static const gasto = Color(0xFF1E2433);
+  static const pagoDeuda = Color(0xFF5D6FE2);
   static const aporteMeta = primario;
 
   // Semáforo
-  static const verde = Color(0xFF2D8949);
-  static const verdeTinte = Color(0xFFD8EFDC);
-  static const ambar = Color(0xFFDE9C31);
-  static const ambarTinte = Color(0xFFFBE8CE);
-  static const rojo = Color(0xFFBC4945);
-  static const rojoTinte = Color(0xFFFFDFDC);
+  static const verde = Color(0xFF16A36E);
+  static const verdeTinte = Color(0xFFE1F6EE);
+  static const ambar = Color(0xFFE58E35);
+  static const ambarTinte = Color(0xFFFFF0DC);
+  static const rojo = Color(0xFFE04F5F);
+  static const rojoTinte = Color(0xFFFFE5E8);
 
   // Categorías sugeridas
   static const categorias = <String, Color>{
-    'Vivienda': Color(0xFF5E7BAA),
-    'Alimentación': Color(0xFF887B2C),
-    'Transporte': Color(0xFF258B86),
-    'Salud': Color(0xFF9E658B),
-    'Educación': Color(0xFF816FA3),
-    'Deudas': Color(0xFF69625A),
-    'Ocio': Color(0xFFB27744),
+    'Vivienda': Color(0xFF5B7CF0),
+    'Alimentación': Color(0xFF9C7A1F),
+    'Transporte': Color(0xFF1A9E8F),
+    'Salud': Color(0xFFB05E9B),
+    'Educación': Color(0xFF7A6BE0),
+    'Deudas': Color(0xFF5E6778),
+    'Ocio': Color(0xFFE07D42),
   };
 }

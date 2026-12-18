@@ -39,7 +39,7 @@ Future<void> mostrarSecretoUnaVez(
             await Clipboard.setData(ClipboardData(text: secreto));
             if (context.mounted) avisar(context, 'Copiado');
           },
-          icon: const Icon(Icons.copy),
+          icon: const Icon(Icons.copy_rounded),
           label: const Text('Copiar'),
         ),
         FilledButton(

@@ -40,7 +40,7 @@ class _ReportesPageState extends State<ReportesPage> {
   Widget build(BuildContext context) {
     final cubit = context.read<ReporteFinancieroCubit>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Reportes')),
+      appBar: AppBar(titleSpacing: 20, title: const Text('Reportes')),
       body: Column(
         children: [
           Padding(
@@ -49,8 +49,8 @@ class _ReportesPageState extends State<ReportesPage> {
               width: double.infinity,
               child: SegmentedButton<bool>(
                 segments: const [
-                  ButtonSegment(value: false, label: Text('Finanzas'), icon: Icon(Icons.pie_chart_outline)),
-                  ButtonSegment(value: true, label: Text('Mayordomía 4T'), icon: Icon(Icons.diversity_3_outlined)),
+                  ButtonSegment(value: false, label: Text('Finanzas'), icon: Icon(Icons.pie_chart_rounded)),
+                  ButtonSegment(value: true, label: Text('Mayordomía 4T'), icon: Icon(Icons.diversity_3_rounded)),
                 ],
                 selected: {_ver4T},
                 onSelectionChanged: (s) => setState(() => _ver4T = s.first),
@@ -60,7 +60,7 @@ class _ReportesPageState extends State<ReportesPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              IconButton(tooltip: 'Mes anterior', icon: const Icon(Icons.chevron_left), onPressed: () => _mover(-1)),
+              IconButton(tooltip: 'Mes anterior', icon: const Icon(Icons.chevron_left_rounded), onPressed: () => _mover(-1)),
               SizedBox(
                 width: 170,
                 child: Text(Formato.mesLargo(cubit.periodo),
@@ -68,7 +68,7 @@ class _ReportesPageState extends State<ReportesPage> {
               ),
               IconButton(
                 tooltip: 'Mes siguiente',
-                icon: const Icon(Icons.chevron_right),
+                icon: const Icon(Icons.chevron_right_rounded),
                 onPressed: cubit.esMesActual ? null : () => _mover(1),
               ),
             ],
@@ -103,7 +103,7 @@ class _VistaFinanzas extends StatelessWidget {
           final t = Theme.of(context).textTheme;
           final s = r.semaforo;
           return ListView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+            padding: EdgeInsets.fromLTRB(20, 8, 20, 32 + MediaQuery.paddingOf(context).bottom),
             children: [
               Tarjeta(
                 color: s?.tinte,
@@ -259,7 +259,7 @@ class _Vista4T extends StatelessWidget {
           final t = Theme.of(context).textTheme;
           final s = r.semaforo;
           return ListView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+            padding: EdgeInsets.fromLTRB(20, 8, 20, 32 + MediaQuery.paddingOf(context).bottom),
             children: [
               Tarjeta(
                 color: s?.tinte,
@@ -301,7 +301,7 @@ class _Vista4T extends StatelessWidget {
                 Tarjeta(
                   child: Row(
                     children: [
-                      Icon(r.diezmoAlDia! ? Icons.check_circle : Icons.schedule, color: r.diezmoAlDia! ? AppColors.verde : AppColors.ambar),
+                      Icon(r.diezmoAlDia! ? Icons.check_circle_rounded : Icons.schedule_rounded, color: r.diezmoAlDia! ? AppColors.verde : AppColors.ambar),
                       const SizedBox(width: 12),
                       Expanded(child: Text(r.diezmoAlDia! ? 'Tu diezmo de este mes está entregado.' : 'Tu diezmo de este mes aún está pendiente de entregar.')),
                     ],
@@ -310,7 +310,7 @@ class _Vista4T extends StatelessWidget {
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: () => context.push(Rutas.habitos),
-                icon: const Icon(Icons.edit_calendar_outlined),
+                icon: const Icon(Icons.event_note_rounded),
                 label: const Text('Registrar mis hábitos de hoy'),
               ),
               const SizedBox(height: 12),
@@ -324,10 +324,10 @@ class _Vista4T extends StatelessWidget {
 }
 
 const _iconosDimension = {
-  Dimension.tiempo: Icons.schedule_outlined,
-  Dimension.talento: Icons.volunteer_activism_outlined,
-  Dimension.tesoro: Icons.savings_outlined,
-  Dimension.templo: Icons.self_improvement_outlined,
+  Dimension.tiempo: Icons.schedule_rounded,
+  Dimension.talento: Icons.volunteer_activism_rounded,
+  Dimension.tesoro: Icons.savings_rounded,
+  Dimension.templo: Icons.self_improvement_rounded,
 };
 
 class _FilaDimension extends StatelessWidget {

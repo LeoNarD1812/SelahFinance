@@ -129,11 +129,14 @@ class _AdminUsuariosPageState extends State<AdminUsuariosPage> {
   Widget build(BuildContext context) {
     final cubit = context.read<UsuariosCubit>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Usuarios')),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _nuevo,
-        icon: const Icon(Icons.person_add_alt_1),
-        label: const Text('Nueva cuenta'),
+      appBar: AppBar(titleSpacing: 20, title: const Text('Usuarios')),
+      floatingActionButton: Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+        child: FloatingActionButton.extended(
+          onPressed: _nuevo,
+          icon: const Icon(Icons.person_add_alt_1),
+          label: const Text('Nueva cuenta'),
+        ),
       ),
       body: Column(
         children: [
@@ -190,7 +193,7 @@ class _AdminUsuariosPageState extends State<AdminUsuariosPage> {
                     return ListView(children: const [SizedBox(height: 100), MensajeCentrado(icono: Icons.search_off, texto: 'No hay cuentas con ese filtro.')]);
                   }
                   return ListView.builder(
-                    padding: const EdgeInsets.only(bottom: 96),
+                    padding: EdgeInsets.only(bottom: 96 + MediaQuery.paddingOf(context).bottom),
                     itemCount: pagina.items.length + (pagina.hayMas ? 1 : 0),
                     itemBuilder: (context, i) {
                       if (i == pagina.items.length) {

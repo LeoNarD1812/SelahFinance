@@ -29,11 +29,14 @@ class AdminIglesiasPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Iglesias')),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _editar(context, const Iglesia(id: '', nombre: '')),
-        icon: const Icon(Icons.add),
-        label: const Text('Nueva iglesia'),
+      appBar: AppBar(titleSpacing: 20, title: const Text('Iglesias')),
+      floatingActionButton: Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+        child: FloatingActionButton.extended(
+          onPressed: () => _editar(context, const Iglesia(id: '', nombre: '')),
+          icon: const Icon(Icons.add_rounded),
+          label: const Text('Nueva iglesia'),
+        ),
       ),
       body: BlocBuilder<IglesiasCubit, AsyncState<List<Iglesia>>>(
         builder: (context, state) => AsyncView<List<Iglesia>>(
@@ -41,7 +44,7 @@ class AdminIglesiasPage extends StatelessWidget {
           onRetry: context.read<IglesiasCubit>().cargar,
           onRefresh: context.read<IglesiasCubit>().cargar,
           builder: (context, iglesias) => ListView(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 96),
+            padding: EdgeInsets.fromLTRB(20, 0, 20, 96 + MediaQuery.paddingOf(context).bottom),
             children: [
               if (iglesias.isEmpty) const Tarjeta(child: Text('Aún no hay iglesias. Crea la primera para que los hermanos puedan registrarse.')),
               for (final i in iglesias) ...[
@@ -49,7 +52,7 @@ class AdminIglesiasPage extends StatelessWidget {
                   onTap: () => _editar(context, i),
                   child: Row(
                     children: [
-                      const Icon(Icons.church_outlined, color: AppColors.primario),
+                      const Icon(Icons.church_rounded, color: AppColors.primario),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(

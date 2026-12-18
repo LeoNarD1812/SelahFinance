@@ -42,7 +42,7 @@ class DashboardPage extends StatelessWidget {
           if (sesion?.esPastor ?? false)
             IconButton(
               tooltip: 'Mi congregación',
-              icon: const Icon(Icons.groups_outlined),
+              icon: const Icon(Icons.groups_rounded),
               onPressed: () => _abrir(context, Rutas.congregacion),
             ),
           BlocBuilder<InicioCubit, AsyncState<Inicio>>(
@@ -103,7 +103,7 @@ class _Contenido extends StatelessWidget {
     final s = inicio.semaforo;
     final base = inicio.ingresos <= 0 ? 1.0 : inicio.ingresos;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+      padding: EdgeInsets.fromLTRB(20, 4, 20, 32 + MediaQuery.paddingOf(context).bottom),
       children: [
         Text(sesionNombre == null ? Formato.mesLargo(inicio.periodo) : 'Hola, $sesionNombre',
             style: t.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
@@ -152,7 +152,7 @@ class _Contenido extends StatelessWidget {
               const SizedBox(height: 4),
               Row(
                 children: [
-                  const Icon(Icons.volunteer_activism_outlined, size: 16, color: AppColors.terracota),
+                  const Icon(Icons.volunteer_activism_rounded, size: 16, color: AppColors.terracota),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text('Diezmo y ofrenda ya apartados: ${Formato.moneda(inicio.apartadoTotal)}',
@@ -190,7 +190,7 @@ class _Contenido extends StatelessWidget {
             onTap: () => abrir(Rutas.diezmos),
             child: Row(
               children: [
-                const Icon(Icons.volunteer_activism, color: AppColors.terracota),
+                const Icon(Icons.volunteer_activism_rounded, color: AppColors.terracota),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -201,7 +201,7 @@ class _Contenido extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Icon(Icons.chevron_right),
+                const Icon(Icons.chevron_right_rounded),
               ],
             ),
           ),
@@ -217,7 +217,7 @@ class _Contenido extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.flag_outlined, color: AppColors.primario),
+                    const Icon(Icons.flag_rounded, color: AppColors.primario),
                     const SizedBox(width: 8),
                     Expanded(child: Text(inicio.metaPrincipal!.nombre, style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700))),
                     Text(Formato.porcentaje(inicio.metaPrincipal!.porcentaje), style: t.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
@@ -241,7 +241,7 @@ class _Contenido extends StatelessWidget {
             onTap: () => abrir(Rutas.reflexion),
             child: Row(
               children: [
-                const Icon(Icons.wb_twilight_outlined, color: Colors.white),
+                const Icon(Icons.wb_twilight_rounded, color: Colors.white),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -253,7 +253,7 @@ class _Contenido extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Icon(Icons.chevron_right, color: Colors.white),
+                const Icon(Icons.chevron_right_rounded, color: Colors.white),
               ],
             ),
           ),
@@ -263,10 +263,10 @@ class _Contenido extends StatelessWidget {
           onTap: () => abrir(Rutas.habitos),
           child: Row(
             children: [
-              const Icon(Icons.edit_calendar_outlined, color: AppColors.primario),
+              const Icon(Icons.event_note_rounded, color: AppColors.primario),
               const SizedBox(width: 12),
               Expanded(child: Text('Mis hábitos de hoy: tiempo, talento y templo', style: t.bodyMedium)),
-              const Icon(Icons.chevron_right),
+              const Icon(Icons.chevron_right_rounded),
             ],
           ),
         ),

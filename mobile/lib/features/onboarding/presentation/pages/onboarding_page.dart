@@ -16,19 +16,19 @@ class OnboardingPage extends StatefulWidget {
 class _OnboardingPageState extends State<OnboardingPage> {
   static const _pasos = [
     (
-      icono: Icons.volunteer_activism_outlined,
+      icono: Icons.volunteer_activism_rounded,
       titulo: 'Todo lo que tienes es un préstamo de Dios',
       cuerpo: 'La mayordomía empieza aquí: administras, no posees. Eso cambia cómo decides.',
       cita: '1 Corintios 4:2',
     ),
     (
-      icono: Icons.checklist_rtl_outlined,
+      icono: Icons.checklist_rtl_rounded,
       titulo: 'Organiza con orden, no con culpa',
       cuerpo: 'Un sistema claro para tus ingresos y gastos, sin juicios ni complicaciones.',
       cita: 'Lucas 14:28',
     ),
     (
-      icono: Icons.wb_twilight_outlined,
+      icono: Icons.wb_twilight_rounded,
       titulo: 'El sábado también descansa tus finanzas',
       cuerpo: 'Un espacio en tu semana sin notificaciones de gasto, solo para reflexionar.',
       cita: 'Éxodo 20:8-11',

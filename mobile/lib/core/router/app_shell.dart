@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-/// Bottom tab bar: Inicio | Movimientos | Diezmos | Metas | Reportes.
+import '../widgets/ambiente_navidad.dart';
+import '../widgets/barra_navegacion_curva.dart';
+
+/// Barra curva inferior: Inicio | Movimientos | Diezmos | Metas | Reportes.
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.shell});
 
@@ -9,23 +12,21 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: shell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Inicio'),
-          NavigationDestination(
-              icon: Icon(Icons.swap_vert_rounded), selectedIcon: Icon(Icons.swap_vert_rounded), label: 'Movimientos'),
-          NavigationDestination(
-              icon: Icon(Icons.volunteer_activism_outlined),
-              selectedIcon: Icon(Icons.volunteer_activism),
-              label: 'Diezmos'),
-          NavigationDestination(icon: Icon(Icons.flag_outlined), selectedIcon: Icon(Icons.flag), label: 'Metas'),
-          NavigationDestination(
-              icon: Icon(Icons.insights_outlined), selectedIcon: Icon(Icons.insights), label: 'Reportes'),
-        ],
+    return FondoPastelAmbiental(
+      child: Scaffold(
+        extendBody: true,
+        body: shell,
+        bottomNavigationBar: BarraNavegacionCurva(
+          selectedIndex: shell.currentIndex,
+          onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+          destinations: const [
+            DestinoNavCurva(etiqueta: 'Inicio', icono: TipoIconoNav.inicio),
+            DestinoNavCurva(etiqueta: 'Movimientos', icono: TipoIconoNav.movimientos),
+            DestinoNavCurva(etiqueta: 'Diezmos', icono: TipoIconoNav.diezmos),
+            DestinoNavCurva(etiqueta: 'Metas', icono: TipoIconoNav.metas),
+            DestinoNavCurva(etiqueta: 'Reportes', icono: TipoIconoNav.reportes),
+          ],
+        ),
       ),
     );
   }

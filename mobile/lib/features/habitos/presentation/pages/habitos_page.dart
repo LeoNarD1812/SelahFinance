@@ -89,7 +89,7 @@ class _FilaHabito extends StatelessWidget {
                   children: [
                     IconButton(
                       tooltip: 'Restar',
-                      icon: const Icon(Icons.remove_circle_outline),
+                      icon: const Icon(Icons.remove_circle_outline_rounded),
                       onPressed: h.valorHoy <= 0 ? null : () => _guardar(context, h.valorHoy - h.unidad.paso),
                     ),
                     SizedBox(
@@ -99,7 +99,7 @@ class _FilaHabito extends StatelessWidget {
                     ),
                     IconButton(
                       tooltip: 'Sumar',
-                      icon: const Icon(Icons.add_circle_outline),
+                      icon: const Icon(Icons.add_circle_outline_rounded),
                       onPressed: () => _guardar(context, h.valorHoy + h.unidad.paso),
                     ),
                   ],

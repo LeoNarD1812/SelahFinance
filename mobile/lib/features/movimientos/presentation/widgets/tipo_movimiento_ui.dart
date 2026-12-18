@@ -15,11 +15,11 @@ extension TipoMovimientoUi on TipoMovimiento {
 
   IconData get icono => switch (this) {
         TipoMovimiento.ingreso => Icons.south_west_rounded,
-        TipoMovimiento.gasto => Icons.shopping_bag_outlined,
-        TipoMovimiento.diezmo => Icons.volunteer_activism_outlined,
-        TipoMovimiento.ofrenda => Icons.favorite_border_rounded,
-        TipoMovimiento.pagoDeuda => Icons.credit_card_outlined,
-        TipoMovimiento.aporteMeta => Icons.savings_outlined,
+        TipoMovimiento.gasto => Icons.shopping_bag_rounded,
+        TipoMovimiento.diezmo => Icons.volunteer_activism_rounded,
+        TipoMovimiento.ofrenda => Icons.favorite_rounded,
+        TipoMovimiento.pagoDeuda => Icons.credit_card_rounded,
+        TipoMovimiento.aporteMeta => Icons.savings_rounded,
       };
 
   String get tituloFormulario => switch (this) {

@@ -24,14 +24,14 @@ class CongregacionPage extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              IconButton(tooltip: 'Mes anterior', icon: const Icon(Icons.chevron_left), onPressed: () => cubit.moverMes(-1)),
+              IconButton(tooltip: 'Mes anterior', icon: const Icon(Icons.chevron_left_rounded), onPressed: () => cubit.moverMes(-1)),
               SizedBox(
                 width: 170,
                 child: Text(Formato.mesLargo(cubit.periodo), textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
               ),
               IconButton(
                 tooltip: 'Mes siguiente',
-                icon: const Icon(Icons.chevron_right),
+                icon: const Icon(Icons.chevron_right_rounded),
                 onPressed: cubit.esMesActual ? null : () => cubit.moverMes(1),
               ),
             ],
@@ -84,7 +84,7 @@ class _Contenido extends StatelessWidget {
             color: AppColors.ambarTinte,
             child: Row(
               children: [
-                const Icon(Icons.shield_outlined, color: AppColors.ambar),
+                const Icon(Icons.shield_rounded, color: AppColors.ambar),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(

@@ -48,6 +48,7 @@ import '../../features/reportes/presentation/pages/reportes_page.dart';
 import '../bloc/accion_cubit.dart';
 import '../di/injection_container.dart';
 import '../usecase/usecase.dart';
+import '../widgets/ambiente_navidad.dart';
 import '../widgets/recargar_al_cambiar.dart';
 import 'app_shell.dart';
 import 'redireccion.dart';
@@ -71,83 +72,120 @@ GoRouter crearRouter({required AuthBloc authBloc, required OnboardingCubit onboa
     redirect: (context, state) =>
         calcularRedireccion(introVista: onboardingCubit.state, sesion: sesionActual(), ruta: state.matchedLocation),
     routes: [
-      GoRoute(path: Rutas.cargando, builder: (_, _) => const _Cargando()),
-      GoRoute(path: Rutas.onboarding, builder: (_, _) => const OnboardingPage()),
+      GoRoute(path: Rutas.cargando, pageBuilder: (_, state) => _paginaAnimada(state, const _Cargando())),
+      GoRoute(path: Rutas.onboarding, pageBuilder: (_, state) => _paginaAnimada(state, const OnboardingPage())),
       GoRoute(
         path: Rutas.login,
-        builder: (_, _) => BlocProvider(
-          create: (_) => sl<IglesiasCubit>(param1: false)..cargar(),
-          child: const LoginPage(),
+        pageBuilder: (_, state) => _paginaAnimada(
+          state,
+          BlocProvider(
+            create: (_) => sl<IglesiasCubit>(param1: false)..cargar(),
+            child: const LoginPage(),
+          ),
         ),
       ),
-      GoRoute(path: Rutas.cambiarPasswordObligatorio, builder: (_, _) => const CambiarPasswordPage(obligatorio: true)),
-      GoRoute(path: Rutas.cambiarPassword, builder: (_, _) => const CambiarPasswordPage()),
+      GoRoute(
+        path: Rutas.cambiarPasswordObligatorio,
+        pageBuilder: (_, state) => _paginaAnimada(state, const CambiarPasswordPage(obligatorio: true)),
+      ),
+      GoRoute(path: Rutas.cambiarPassword, pageBuilder: (_, state) => _paginaAnimada(state, const CambiarPasswordPage())),
       GoRoute(
         path: Rutas.asistente,
-        builder: (_, _) => MultiBlocProvider(
-          providers: [
-            BlocProvider(create: (_) => sl<FuentesIngresoCubit>()..cargar()),
-            BlocProvider(create: (_) => sl<ConfigMayordomiaCubit>()..cargar()),
-            BlocProvider(create: (_) => sl<CategoriasCubit>()..cargar()),
-            BlocProvider(create: (_) => AccionCubit<SinParametros, Perfil>(sl<CompletarConfiguracionInicial>())),
-          ],
-          child: const AsistentePage(),
+        pageBuilder: (_, state) => _paginaAnimada(
+          state,
+          MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => sl<FuentesIngresoCubit>()..cargar()),
+              BlocProvider(create: (_) => sl<ConfigMayordomiaCubit>()..cargar()),
+              BlocProvider(create: (_) => sl<CategoriasCubit>()..cargar()),
+              BlocProvider(create: (_) => AccionCubit<SinParametros, Perfil>(sl<CompletarConfiguracionInicial>())),
+            ],
+            child: const AsistentePage(),
+          ),
         ),
       ),
 
       // ---------- Pantallas que se abren encima de las pestañas
       GoRoute(
         path: Rutas.configuracion,
-        builder: (_, _) => MultiBlocProvider(
-          providers: [
-            BlocProvider(create: (_) => sl<PerfilCubit>()..cargar()),
-            BlocProvider(create: (_) => sl<ConfigMayordomiaCubit>()..cargar()),
-            BlocProvider(create: (_) => sl<PreferenciasNotificacionCubit>()..cargar()),
-          ],
-          child: const ConfiguracionPage(),
+        pageBuilder: (_, state) => _paginaAnimada(
+          state,
+          MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => sl<PerfilCubit>()..cargar()),
+              BlocProvider(create: (_) => sl<ConfigMayordomiaCubit>()..cargar()),
+              BlocProvider(create: (_) => sl<PreferenciasNotificacionCubit>()..cargar()),
+            ],
+            child: const ConfiguracionPage(),
+          ),
         ),
       ),
       GoRoute(
         path: Rutas.categorias,
-        builder: (_, _) => BlocProvider(create: (_) => sl<CategoriasCubit>()..cargar(), child: const CategoriasPage()),
+        pageBuilder: (_, state) => _paginaAnimada(
+          state,
+          BlocProvider(create: (_) => sl<CategoriasCubit>()..cargar(), child: const CategoriasPage()),
+        ),
       ),
       GoRoute(
         path: Rutas.fuentesIngreso,
-        builder: (_, _) => BlocProvider(create: (_) => sl<FuentesIngresoCubit>()..cargar(), child: const FuentesIngresoPage()),
+        pageBuilder: (_, state) => _paginaAnimada(
+          state,
+          BlocProvider(create: (_) => sl<FuentesIngresoCubit>()..cargar(), child: const FuentesIngresoPage()),
+        ),
       ),
       GoRoute(
         path: Rutas.notificaciones,
-        builder: (_, _) => BlocProvider(create: (_) => sl<BandejaCubit>()..cargar(), child: const NotificacionesPage()),
+        pageBuilder: (_, state) => _paginaAnimada(
+          state,
+          BlocProvider(create: (_) => sl<BandejaCubit>()..cargar(), child: const NotificacionesPage()),
+        ),
       ),
       GoRoute(
         path: Rutas.reflexion,
-        builder: (_, _) => BlocProvider(create: (_) => sl<ReflexionCubit>()..cargar(), child: const ReflexionPage()),
+        pageBuilder: (_, state) => _paginaAnimada(
+          state,
+          BlocProvider(create: (_) => sl<ReflexionCubit>()..cargar(), child: const ReflexionPage()),
+        ),
       ),
       GoRoute(
         path: Rutas.habitos,
-        builder: (_, _) => BlocProvider(create: (_) => sl<HabitosCubit>()..cargar(), child: const HabitosPage()),
+        pageBuilder: (_, state) => _paginaAnimada(
+          state,
+          BlocProvider(create: (_) => sl<HabitosCubit>()..cargar(), child: const HabitosPage()),
+        ),
       ),
       GoRoute(
         path: Rutas.congregacion,
-        builder: (_, _) => BlocProvider(create: (_) => sl<CongregacionCubit>()..cargar(), child: const CongregacionPage()),
+        pageBuilder: (_, state) => _paginaAnimada(
+          state,
+          BlocProvider(create: (_) => sl<CongregacionCubit>()..cargar(), child: const CongregacionPage()),
+        ),
       ),
       GoRoute(
         path: '${Rutas.movimientos}/nuevo/:tipo',
-        builder: (_, state) => BlocProvider(
-          create: (_) => sl<RegistroMovimientoBloc>(
-            param1: TipoMovimiento.values.byName(state.pathParameters['tipo']!),
-            param2: PreseleccionMovimiento(
-              metaId: state.uri.queryParameters['metaId'],
-              deudaId: state.uri.queryParameters['deudaId'],
-            ),
-          )..add(const RegistroIniciado()),
-          child: const NuevoMovimientoPage(),
+        pageBuilder: (_, state) => _paginaAnimada<bool>(
+          state,
+          BlocProvider(
+            create: (_) => sl<RegistroMovimientoBloc>(
+              param1: TipoMovimiento.values.byName(state.pathParameters['tipo']!),
+              param2: PreseleccionMovimiento(
+                metaId: state.uri.queryParameters['metaId'],
+                deudaId: state.uri.queryParameters['deudaId'],
+              ),
+            )..add(const RegistroIniciado()),
+            child: const NuevoMovimientoPage(),
+          ),
         ),
       ),
 
-      // ---------- Hermano y pastor: 5 pestañas
-      StatefulShellRoute.indexedStack(
+      // ---------- Hermano y pastor: 5 pestañas con transición direccional suave
+      StatefulShellRoute(
         builder: (context, state, shell) => AppShell(shell: shell),
+        navigatorContainerBuilder: (_, shell, children) => _ContenedorPestanasAnimado(
+          currentIndex: shell.currentIndex,
+          children: children,
+        ),
         branches: [
           StatefulShellBranch(routes: [
             GoRoute(
@@ -213,11 +251,15 @@ GoRouter crearRouter({required AuthBloc authBloc, required OnboardingCubit onboa
       ),
 
       // ---------- Administrador: 4 pestañas propias, sin finanzas
-      StatefulShellRoute.indexedStack(
+      StatefulShellRoute(
         builder: (context, state, shell) => BlocProvider(
           // Una sola lista de iglesias compartida por la pestaña Iglesias y el formulario de usuarios
           create: (_) => sl<IglesiasCubit>(param1: true)..cargar(),
           child: AdminShell(shell: shell),
+        ),
+        navigatorContainerBuilder: (_, shell, children) => _ContenedorPestanasAnimado(
+          currentIndex: shell.currentIndex,
+          children: children,
         ),
         branches: [
           StatefulShellBranch(routes: [
@@ -268,6 +310,106 @@ class _Cargando extends StatelessWidget {
           ),
         ),
       );
+}
+
+CustomTransitionPage<T> _paginaAnimada<T>(GoRouterState state, Widget child) => CustomTransitionPage<T>(
+      key: state.pageKey,
+      transitionDuration: const Duration(milliseconds: 240),
+      reverseTransitionDuration: const Duration(milliseconds: 200),
+      child: FondoPastelAmbiental(child: child),
+      transitionsBuilder: (_, animation, _, child) {
+        final curva = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
+        return FadeTransition(
+          opacity: curva,
+          child: SlideTransition(
+            position: Tween<Offset>(begin: const Offset(0.06, 0), end: Offset.zero).animate(curva),
+            child: child,
+          ),
+        );
+      },
+    );
+
+/// Contenedor animado entre pestañas que conserva el estado vivo de cada rama.
+class _ContenedorPestanasAnimado extends StatefulWidget {
+  const _ContenedorPestanasAnimado({
+    required this.currentIndex,
+    required this.children,
+  });
+
+  final int currentIndex;
+  final List<Widget> children;
+
+  @override
+  State<_ContenedorPestanasAnimado> createState() => _ContenedorPestanasAnimadoState();
+}
+
+class _ContenedorPestanasAnimadoState extends State<_ContenedorPestanasAnimado>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 250),
+    value: 1.0,
+  );
+  late int _anterior = widget.currentIndex;
+  double _direccion = 1.0;
+
+  @override
+  void didUpdateWidget(covariant _ContenedorPestanasAnimado oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.currentIndex != widget.currentIndex) {
+      _anterior = oldWidget.currentIndex;
+      _direccion = widget.currentIndex >= oldWidget.currentIndex ? 1.0 : -1.0;
+      _controller.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, _) {
+        final t = Curves.easeOutCubic.transform(_controller.value);
+        final animando = _controller.isAnimating && _anterior != widget.currentIndex;
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            for (var i = 0; i < widget.children.length; i++) ...[
+              Builder(
+                builder: (_) {
+                  final esActual = i == widget.currentIndex;
+                  final esSaliente = animando && i == _anterior;
+                  final visible = esActual || esSaliente;
+                  final opacidad = !animando ? 1.0 : (esActual ? t : (1.0 - t).clamp(0.0, 1.0));
+                  final offset = !animando
+                      ? Offset.zero
+                      : Offset(esActual ? (1.0 - t) * 0.05 * _direccion : -t * 0.04 * _direccion, 0);
+                  return Offstage(
+                    offstage: !visible,
+                    child: TickerMode(
+                      enabled: visible,
+                      child: IgnorePointer(
+                        ignoring: !esActual,
+                        child: FractionalTranslation(
+                          translation: offset,
+                          child: Opacity(opacity: opacidad, child: widget.children[i]),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ],
+        );
+      },
+    );
+  }
 }
 
 /// Notifica a go_router cuando cambia cualquiera de los estados observados.

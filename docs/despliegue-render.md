@@ -1,59 +1,66 @@
-# Despliegue en Render (API + PostgreSQL)
+# Despliegue en Render (API Docker) + Neon (PostgreSQL sin caducidad)
 
 ```
- APK ──HTTPS──► Render: web service "selah-api" (Docker, backend/Dockerfile) ──► Render: PostgreSQL "selah-db"
+ APK ──HTTPS──► Render: web service "selah-api" (Docker) ──SSL──► Neon: PostgreSQL (gratis, sin caducidad de 30 días)
+                    ▲
+                    └── GitHub Actions (.github/workflows/mantener-activo.yml) cada 10 min
 ```
 
-## 1. Qué se sube
-Todo va en tu repositorio de GitHub (rama `main`). Para Render hacen falta estos archivos, que ya están en el proyecto:
-
+## 1. Archivos en el repositorio (`main`)
 | Archivo | Para qué |
 |---|---|
-| `backend/Dockerfile` | Cómo compilar y ejecutar la API (Java 17, memoria acotada para 512 MB) |
-| `render.yaml` (raíz) | Blueprint: crea la API y la base con sus variables |
-| `backend/src/main/resources/application.yml` | Acepta `DB_HOST`, `DB_PORT` y `DB_NAME` (Render no entrega una URL JDBC) |
+| `backend/Dockerfile` | Compila y ejecuta la API (Java 17, memoria acotada para 512 MB) |
+| `render.yaml` | Blueprint de Render para el servicio web `selah-api` en modo `prod` |
+| `.github/workflows/mantener-activo.yml` | Consulta `/actuator/health` cada 10 min para mantener despierto Render |
+| `backend/src/main/resources/application.yml` | Lee `DB_URL`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `SELAH_ADMIN_*` |
 
+## 2. Crear la base PostgreSQL en Neon (sin caducidad)
+1. Entra a <https://console.neon.tech> con GitHub o Google y crea un proyecto (plan **Free**).
+2. En **Connection Details**, selecciona **Java / JDBC** o copia tu cadena de conexión:
+   - Neon muestra algo como: `postgresql://USUARIO:CLAVE@ep-xxxx.aws.neon.tech/neondb?sslmode=require`
+   - Para Render sepáralo exactamente así:
+     - `DB_URL`: `jdbc:postgresql://ep-xxxx.aws.neon.tech:5432/neondb?sslmode=require` *(sin `USUARIO:CLAVE@` en la URL)*
+     - `DB_USER`: `USUARIO` (ej. `neondb_owner`)
+     - `DB_PASSWORD`: `CLAVE`
+
+> Flyway crea automáticamente todas las tablas (`V1`..`V9`) y habilita `citext` en el primer arranque.
+
+## 3. Crear el servicio en Render (Blueprint)
+1. Entra a <https://dashboard.render.com> → **New + → Blueprint**.
+2. Elige este repositorio (`SelahFinance`, rama `main`).
+3. Render leerá `render.yaml` y te pedirá completar las 5 variables marcadas como secret/manual:
+   - `DB_URL`: `jdbc:postgresql://TU-HOST-NEON:5432/neondb?sslmode=require`
+   - `DB_USER`: tu usuario de Neon
+   - `DB_PASSWORD`: tu contraseña de Neon
+   - `SELAH_ADMIN_EMAIL`: correo del administrador inicial
+   - `SELAH_ADMIN_PASSWORD`: contraseña temporal inicial (al primer login la app pedirá cambiarla)
+4. Pulsa **Apply** y espera el primer build (~8–12 min en el plan gratuito).
+
+## 4. Activar el ping automático cada 10 min en GitHub Actions
+Cuando Render termine y te dé tu URL (ej. `https://selah-api-xxxx.onrender.com`):
+1. Verifica en el navegador o PowerShell:
+   ```powershell
+   curl https://TU-URL.onrender.com/actuator/health
+   ```
+2. En tu repo de GitHub: **Settings → Secrets and variables → Actions → Variables → New repository variable**:
+   - Name: `RENDER_HEALTH_URL`
+   - Value: `https://TU-URL.onrender.com/actuator/health`
+3. Ve a la pestaña **Actions → Mantener Render activo → Run workflow** para probar el primer ping.
+
+## 5. Generar el APK de pruebas (`--release`)
 ```powershell
-cd "D:\CICLO 9\FC"
-git add render.yaml backend docs mobile README.md
-git commit -m "Despliegue en Render"
-git push
+cd mobile
+flutter build apk --release --dart-define=API_BASE_URL=https://TU-URL.onrender.com
 ```
+El archivo quedará en `mobile\build\app\outputs\flutter-apk\app-release.apk`.
 
-## 2. Crear los servicios (con el Blueprint)
-1. Entra a <https://dashboard.render.com> con tu cuenta de GitHub y autoriza a Render a leer el repositorio.
-2. **New + → Blueprint** → elige el repositorio → rama `main`.
-3. Render lee `render.yaml` y muestra dos recursos: **selah-api** (web) y **selah-db** (PostgreSQL). Pulsa **Apply / Deploy Blueprint**.
-4. Espera el primer build (10–15 min en el plan gratuito).
+## 6. Primer ingreso en producción (`prod`)
+1. Inicia sesión en el APK con `SELAH_ADMIN_EMAIL` y `SELAH_ADMIN_PASSWORD`.
+2. La app pedirá cambiar la contraseña por seguridad la primera vez.
+3. Ve a la pestaña **Iglesias** y crea al menos una iglesia (sin iglesias, nadie nuevo podrá registrarse).
+4. Opcional: crea cuentas de **Pastor** desde la pestaña **Usuarios**.
 
-Las variables (`JWT_SECRET`, `SELAH_CLAVE_CIFRADO`, conexión a la base) las rellena Render solo; no copies secretos a ningún lado.
-
-## 3. Verificar
-En **selah-api → Logs** debe aparecer `Successfully applied 9 migrations`, `Demo lista…` y `Started SelahFinanceApplication`. Tu URL es `https://selah-api-XXXX.onrender.com` (arriba en el servicio):
-
-```powershell
-curl https://TU-URL.onrender.com/actuator/health
-```
-
-## 4. Generar el APK
-```powershell
-cd "D:\CICLO 9\FC\mobile"
-D:\flutter\bin\flutter.bat build apk --release --dart-define=API_BASE_URL=https://TU-URL.onrender.com
-```
-
-## 5. Limitaciones del plan gratuito
-- **La API se duerme** tras ~15 min sin tráfico; la primera petición tarda 1–2 min (los testers verán «No se pudo conectar» si no esperan). Conviene abrir `/actuator/health` unos minutos antes de una demo.
-- **512 MB de RAM y CPU compartida:** el arranque es lento. Si el log muestra `Out of memory`, baja `SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE` a 3.
-- **La base gratuita caduca a los 30 días** y se elimina (con los datos). Para pruebas largas, pasa a un plan de pago o crea otra y vuelve a sembrar.
-- Con `SPRING_PROFILES_ACTIVE=demo`, cualquiera con la URL puede entrar como `admin@selah.demo` / `Demo1234!`. Úsalo solo con datos ficticios.
-
-## 6. Sin datos de demo
-En **selah-api → Environment**: `SPRING_PROFILES_ACTIVE=prod`, y añade `SELAH_ADMIN_EMAIL` y `SELAH_ADMIN_PASSWORD` (temporal, se cambia al entrar). Entra como admin y crea una iglesia antes de invitar a nadie. Si la base ya tenía la demo, bórrala (*selah-db → ⋯ → Delete*) y vuelve a aplicar el Blueprint.
-
-## 7. Problemas frecuentes
-| Síntoma | Causa | Solución |
-|---|---|---|
-| `Connection refused` / `UnknownHost` | API y base en regiones distintas | Misma región en ambos (`region` en `render.yaml`) |
-| `JWT_SECRET debe tener al menos 32 bytes` | Variable ausente | Ver que exista en *Environment* |
-| `No open ports detected` | Arranque lento, Render no ve el puerto a tiempo | Reintentar con *Manual Deploy*; el arranque suele pasar la segunda vez |
-| El APK no conecta | URL equivocada o API dormida | Probar `/actuator/health` en el navegador del celular |
+## 7. Notas del plan gratuito
+- **GitHub Actions `cron`:** GitHub ejecuta tareas programadas con mejor esfuerzo; en horas de mucha carga puede tardar 12–25 min entre ejecuciones.
+- **Neon Free (`100 CU-h/mes`):** un ping cada 10 min a `/actuator/health` ejecuta `SELECT 1` en Postgres (~90 CU-h/mes en total si corre 24/7). Si quisieras ahorrar horas de cómputo de Neon, puedes restringir el `cron` en `.github/workflows/mantener-activo.yml` a tu horario activo del día.
+- **Seguridad:** nunca subas `DB_PASSWORD`, `JWT_SECRET`, `SELAH_CLAVE_CIFRADO` ni `SELAH_ADMIN_PASSWORD` al repositorio.

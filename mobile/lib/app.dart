@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'core/di/injection_container.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/ambiente_navidad.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/onboarding/presentation/cubit/onboarding_cubit.dart';
 
@@ -42,6 +43,12 @@ class _SelahFinanceAppState extends State<SelahFinanceApp> {
         locale: const Locale('es', 'PE'),
         supportedLocales: const [Locale('es', 'PE'), Locale('es')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        builder: (context, child) => Stack(
+          children: [
+            ?child,
+            const Positioned.fill(child: CoposNieveNavidad()),
+          ],
+        ),
       ),
     );
   }

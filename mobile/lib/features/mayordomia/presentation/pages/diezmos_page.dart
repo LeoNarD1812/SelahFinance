@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/bloc/async_state.dart';
-import '../../../../core/router/rutas.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formato.dart';
 import '../../../../core/widgets/async_view.dart';
 import '../../../../core/widgets/componentes.dart';
 import '../../../movimientos/domain/entities/tipo_movimiento.dart';
+import '../../../movimientos/presentation/widgets/formulario_movimiento.dart';
 import '../../domain/entities/mayordomia_entities.dart';
 import '../cubit/mayordomia_cubits.dart';
 
@@ -19,7 +18,7 @@ class DiezmosPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Diezmos y ofrendas')),
+      appBar: AppBar(titleSpacing: 20, title: const Text('Diezmos y ofrendas')),
       body: BlocBuilder<DiezmosCubit, AsyncState<DiezmosVista>>(
         builder: (context, state) => AsyncView<DiezmosVista>(
           state: state,
@@ -57,7 +56,7 @@ class _Contenido extends StatelessWidget {
     final m = vista.mesActual;
     final entregado = m.huboDiezmo && m.diezmoAlDia;
     return ListView(
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.fromLTRB(20, 20, 20, 32 + MediaQuery.paddingOf(context).bottom),
       children: [
         Tarjeta(
           color: AppColors.terracotaTinte,
@@ -81,7 +80,7 @@ class _Contenido extends StatelessWidget {
                 const SizedBox.shrink()
               else if (entregado)
                 const Row(children: [
-                  Icon(Icons.check_circle, color: AppColors.verde),
+                  Icon(Icons.check_circle_rounded, color: AppColors.verde),
                   SizedBox(width: 8),
                   Text('Diezmo entregado'),
                 ])
@@ -114,7 +113,7 @@ class _Contenido extends StatelessWidget {
                     child: const Text('Entregada'),
                   )
                 else
-                  const Icon(Icons.check_circle, color: AppColors.verde),
+                  const Icon(Icons.check_circle_rounded, color: AppColors.verde),
               ],
             ),
           ),
@@ -136,7 +135,14 @@ class _Contenido extends StatelessWidget {
         ),
         const TituloSeccion('Ofrendas específicas'),
         Tarjeta(
-          onTap: () => context.push(Rutas.nuevoMovimiento(TipoMovimiento.ofrenda)),
+          onTap: () async {
+            final cubit = context.read<DiezmosCubit>();
+            final guardado = await mostrarModalNuevoMovimiento(context, tipo: TipoMovimiento.ofrenda);
+            if (guardado == true && context.mounted) {
+              avisar(context, 'Ofrenda registrada');
+              cubit.cargar();
+            }
+          },
           child: Row(
             children: [
               const Icon(Icons.favorite_border_rounded, color: AppColors.terracota),
@@ -145,15 +151,14 @@ class _Contenido extends StatelessWidget {
                 child: Text('Registrar una ofrenda para un proyecto, misión u obra social',
                     style: t.bodyMedium),
               ),
-              const Icon(Icons.chevron_right),
+              const Icon(Icons.chevron_right_rounded),
             ],
           ),
         ),
-        const SizedBox(height: 24),
-        Center(
-          child: Text('Honra a Jehová con tus bienes, y con las primicias de todos tus frutos.\nProverbios 3:9',
-              textAlign: TextAlign.center,
-              style: t.bodySmall?.copyWith(color: AppColors.terracota, fontStyle: FontStyle.italic)),
+        const SizedBox(height: 20),
+        const PergaminoVersiculo(
+          texto: 'Honra a Jehová con tus bienes, y con las primicias de todos tus frutos.',
+          cita: 'Proverbios 3:9',
         ),
       ],
     );
@@ -180,7 +185,7 @@ class _MesFidelidad extends StatelessWidget {
             color: lleno ? AppColors.terracota : Colors.transparent,
             border: lleno ? null : Border.all(color: pendiente ? AppColors.terracota : AppColors.borde, width: 2),
           ),
-          child: lleno ? const Icon(Icons.check, color: Colors.white, size: 18) : null,
+          child: lleno ? const Icon(Icons.check_rounded, color: Colors.white, size: 18) : null,
         ),
         const SizedBox(height: 6),
         Text(Formato.mesCorto(resumen.periodo), style: t.labelSmall?.copyWith(color: AppColors.textoSecundario)),

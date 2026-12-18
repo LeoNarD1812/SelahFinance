@@ -57,16 +57,16 @@ class ConfiguracionPage extends StatelessWidget {
                   child: Column(
                     children: [
                       ListTile(
-                        leading: const Icon(Icons.payments_outlined),
+                        leading: const Icon(Icons.payments_rounded),
                         title: const Text('Fuentes de ingreso'),
-                        trailing: const Icon(Icons.chevron_right),
+                        trailing: const Icon(Icons.chevron_right_rounded),
                         onTap: () => context.push(Rutas.fuentesIngreso),
                       ),
                       const Divider(height: 1),
                       ListTile(
-                        leading: const Icon(Icons.category_outlined),
+                        leading: const Icon(Icons.category_rounded),
                         title: const Text('Categorías y presupuesto'),
-                        trailing: const Icon(Icons.chevron_right),
+                        trailing: const Icon(Icons.chevron_right_rounded),
                         onTap: () => context.push(Rutas.categorias),
                       ),
                     ],
@@ -80,16 +80,16 @@ class ConfiguracionPage extends StatelessWidget {
                   child: Column(
                     children: [
                       ListTile(
-                        leading: const Icon(Icons.edit_calendar_outlined),
+                        leading: const Icon(Icons.event_note_rounded),
                         title: const Text('Mis hábitos de hoy'),
-                        trailing: const Icon(Icons.chevron_right),
+                        trailing: const Icon(Icons.chevron_right_rounded),
                         onTap: () => context.push(Rutas.habitos),
                       ),
                       const Divider(height: 1),
                       ListTile(
-                        leading: const Icon(Icons.wb_twilight_outlined),
+                        leading: const Icon(Icons.wb_twilight_rounded),
                         title: const Text('Reflexión de la semana'),
-                        trailing: const Icon(Icons.chevron_right),
+                        trailing: const Icon(Icons.chevron_right_rounded),
                         onTap: () => context.push(Rutas.reflexion),
                       ),
                     ],
@@ -102,14 +102,14 @@ class ConfiguracionPage extends StatelessWidget {
                 child: Column(
                   children: [
                     ListTile(
-                      leading: const Icon(Icons.lock_outline),
+                      leading: const Icon(Icons.lock_outline_rounded),
                       title: const Text('Cambiar contraseña'),
-                      trailing: const Icon(Icons.chevron_right),
+                      trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => context.push(Rutas.cambiarPassword),
                     ),
                     const Divider(height: 1),
                     ListTile(
-                      leading: const Icon(Icons.logout, color: AppColors.rojo),
+                      leading: const Icon(Icons.logout_rounded, color: AppColors.rojo),
                       title: const Text('Cerrar sesión', style: TextStyle(color: AppColors.rojo)),
                       onTap: () async {
                         final auth = context.read<AuthBloc>();

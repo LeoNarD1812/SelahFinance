@@ -26,7 +26,7 @@ class AsyncView<T> extends StatelessWidget {
     if (datos == null) {
       if (state.estado == Estado.fallo) {
         return MensajeCentrado(
-          icono: Icons.cloud_off_outlined,
+          icono: Icons.cloud_off_rounded,
           texto: state.error ?? 'No se pudo cargar',
           accion: 'Reintentar',
           onAccion: onRetry,

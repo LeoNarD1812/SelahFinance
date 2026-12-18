@@ -26,7 +26,7 @@ class AdminResumenPage extends StatelessWidget {
         title: const LogoMarca(sufijo: '· Admin'),
         actions: [
           PopupMenuButton<String>(
-            icon: const Icon(Icons.account_circle_outlined),
+            icon: const Icon(Icons.account_circle_rounded),
             onSelected: (v) async {
               if (v == 'password') {
                 context.push(Rutas.cambiarPassword);
@@ -52,7 +52,7 @@ class AdminResumenPage extends StatelessWidget {
           builder: (context, r) {
             final t = Theme.of(context).textTheme;
             return ListView(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+              padding: EdgeInsets.fromLTRB(20, 4, 20, 32 + MediaQuery.paddingOf(context).bottom),
               children: [
                 Text(nombre == null ? 'Panel de administración' : 'Hola, $nombre', style: t.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
                 const SizedBox(height: 4),
@@ -87,7 +87,7 @@ class AdminResumenPage extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.shield_outlined, color: AppColors.terracota),
+                      const Icon(Icons.shield_rounded, color: AppColors.terracota),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
@@ -107,9 +107,9 @@ class AdminResumenPage extends StatelessWidget {
   }
 
   IconData _icono(RolUsuario rol) => switch (rol) {
-        RolUsuario.admin => Icons.admin_panel_settings_outlined,
-        RolUsuario.pastor => Icons.record_voice_over_outlined,
-        RolUsuario.hermano => Icons.person_outline,
+        RolUsuario.admin => Icons.admin_panel_settings_rounded,
+        RolUsuario.pastor => Icons.record_voice_over_rounded,
+        RolUsuario.hermano => Icons.person_rounded,
       };
 }
 

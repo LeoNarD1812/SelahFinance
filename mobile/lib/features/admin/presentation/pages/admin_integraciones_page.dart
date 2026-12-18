@@ -78,7 +78,7 @@ class AdminIntegracionesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Integraciones')),
+      appBar: AppBar(titleSpacing: 20, title: const Text('Integraciones')),
       body: BlocBuilder<IntegracionesCubit, AsyncState<VistaIntegraciones>>(
         builder: (context, state) => AsyncView<VistaIntegraciones>(
           state: state,
@@ -87,7 +87,7 @@ class AdminIntegracionesPage extends StatelessWidget {
           builder: (context, vista) {
             final nombres = {for (final c in vista.clientes) c.id: c.nombre};
             return ListView(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+              padding: EdgeInsets.fromLTRB(20, 0, 20, 32 + MediaQuery.paddingOf(context).bottom),
               children: [
                 Text('Aquí das acceso a los sistemas de otros equipos y eliges de qué eventos avisarles.',
                     style: t.bodyMedium?.copyWith(color: AppColors.textoSecundario)),

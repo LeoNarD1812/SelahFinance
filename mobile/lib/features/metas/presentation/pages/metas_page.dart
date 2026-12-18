@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/bloc/async_state.dart';
-import '../../../../core/router/rutas.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/entrada.dart';
 import '../../../../core/utils/formato.dart';
 import '../../../../core/widgets/async_view.dart';
 import '../../../../core/widgets/componentes.dart';
 import '../../../movimientos/domain/entities/tipo_movimiento.dart';
+import '../../../movimientos/presentation/widgets/formulario_movimiento.dart';
 import '../../domain/entities/metas_entities.dart';
 import '../cubit/metas_cubits.dart';
 
@@ -27,7 +26,7 @@ class _MetasPageState extends State<MetasPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Metas')),
+      appBar: AppBar(titleSpacing: 20, title: const Text('Metas')),
       body: Column(
         children: [
           Padding(
@@ -36,8 +35,8 @@ class _MetasPageState extends State<MetasPage> {
               width: double.infinity,
               child: SegmentedButton<bool>(
                 segments: const [
-                  ButtonSegment(value: false, label: Text('Ahorros'), icon: Icon(Icons.savings_outlined)),
-                  ButtonSegment(value: true, label: Text('Deudas'), icon: Icon(Icons.credit_card_outlined)),
+                  ButtonSegment(value: false, label: Text('Ahorros'), icon: Icon(Icons.savings_rounded)),
+                  ButtonSegment(value: true, label: Text('Deudas'), icon: Icon(Icons.credit_card_rounded)),
                 ],
                 selected: {_verDeudas},
                 onSelectionChanged: (s) => setState(() => _verDeudas = s.first),
@@ -64,7 +63,7 @@ class _VistaAhorros extends StatelessWidget {
         onRetry: context.read<MetasCubit>().cargar,
         onRefresh: context.read<MetasCubit>().cargar,
         builder: (context, metas) => ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+          padding: EdgeInsets.fromLTRB(20, 8, 20, 32 + MediaQuery.paddingOf(context).bottom),
           children: [
             if (metas.isEmpty)
               const Tarjeta(
@@ -73,14 +72,13 @@ class _VistaAhorros extends StatelessWidget {
             for (final m in metas) ...[_TarjetaMeta(meta: m), const SizedBox(height: 12)],
             OutlinedButton.icon(
               onPressed: () => _nuevaMeta(context),
-              icon: const Icon(Icons.add),
+              icon: const Icon(Icons.add_rounded),
               label: const Text('Nueva meta de ahorro'),
             ),
             const SizedBox(height: 20),
-            Center(
-              child: Text('Ve a la hormiga, oh perezoso, mira sus caminos, y sé sabio.\nProverbios 6:6',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.terracota, fontStyle: FontStyle.italic)),
+            const PergaminoVersiculo(
+              texto: 'Ve a la hormiga, oh perezoso, mira sus caminos, y sé sabio.',
+              cita: 'Proverbios 6:6',
             ),
           ],
         ),
@@ -177,11 +175,18 @@ class _TarjetaMeta extends StatelessWidget {
                 // Aportar no duplica el formulario: abre Movimientos con el tipo y la meta ya elegidos
                 onPressed: () async {
                   final cubit = context.read<MetasCubit>();
-                  await context.push<bool>(Rutas.nuevoMovimiento(TipoMovimiento.aporteMeta, metaId: meta.id));
-                  cubit.cargar();
+                  final guardado = await mostrarModalNuevoMovimiento(
+                    context,
+                    tipo: TipoMovimiento.aporteMeta,
+                    metaId: meta.id,
+                  );
+                  if (guardado == true && context.mounted) {
+                    avisar(context, 'Aporte guardado');
+                    cubit.cargar();
+                  }
                 },
                 style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
-                icon: const Icon(Icons.add),
+                icon: const Icon(Icons.add_rounded),
                 label: const Text('Aportar'),
               ),
             ),
@@ -276,17 +281,18 @@ class _FormMetaState extends State<_FormMeta> {
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.event_outlined),
+                leading: const Icon(Icons.event_rounded),
                 title: Text(_fecha == null ? 'Sin fecha objetivo' : 'Para ${Formato.mesLargo(Formato.periodo(_fecha!))}'),
                 subtitle: const Text('Fecha estimada (opcional)'),
                 trailing: _fecha == null
                     ? null
-                    : IconButton(icon: const Icon(Icons.close), onPressed: () => setState(() => _fecha = null)),
+                    : IconButton(icon: const Icon(Icons.close_rounded), onPressed: () => setState(() => _fecha = null)),
                 onTap: () async {
                   final ahora = DateTime.now();
-                  final f = await showDatePicker(
-                    context: context,
-                    initialDate: ahora.add(const Duration(days: 180)),
+                  final f = await seleccionarFechaRueda(
+                    context,
+                    titulo: 'Fecha estimada',
+                    initialDate: _fecha ?? ahora.add(const Duration(days: 180)),
                     firstDate: ahora,
                     lastDate: DateTime(ahora.year + 30),
                   );
@@ -332,7 +338,7 @@ class _VistaDeudas extends StatelessWidget {
         onRetry: context.read<DeudasCubit>().cargar,
         onRefresh: context.read<DeudasCubit>().cargar,
         builder: (context, resumen) => ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+          padding: EdgeInsets.fromLTRB(20, 8, 20, 32 + MediaQuery.paddingOf(context).bottom),
           children: [
             if (resumen.deudas.isNotEmpty) _Alerta(resumen: resumen),
             if (resumen.deudas.isEmpty)
@@ -340,14 +346,13 @@ class _VistaDeudas extends StatelessWidget {
             for (final d in resumen.deudas) ...[_TarjetaDeuda(deuda: d), const SizedBox(height: 12)],
             OutlinedButton.icon(
               onPressed: () => _nuevaDeuda(context),
-              icon: const Icon(Icons.add),
+              icon: const Icon(Icons.add_rounded),
               label: const Text('Registrar una deuda'),
             ),
             const SizedBox(height: 20),
-            Center(
-              child: Text('No debáis a nadie nada, sino el amaros unos a otros.\nRomanos 13:8',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.terracota, fontStyle: FontStyle.italic)),
+            const PergaminoVersiculo(
+              texto: 'No debáis a nadie nada, sino el amaros unos a otros.',
+              cita: 'Romanos 13:8',
             ),
           ],
         ),
@@ -384,7 +389,7 @@ class _Alerta extends StatelessWidget {
         color: sobre ? AppColors.rojoTinte : AppColors.verdeTinte,
         child: Row(
           children: [
-            Icon(sobre ? Icons.warning_amber_rounded : Icons.check_circle_outline, color: sobre ? AppColors.rojo : AppColors.verde),
+            Icon(sobre ? Icons.warning_amber_rounded : Icons.check_circle_outline_rounded, color: sobre ? AppColors.rojo : AppColors.verde),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -433,11 +438,18 @@ class _TarjetaDeuda extends StatelessWidget {
             child: FilledButton.tonalIcon(
               onPressed: () async {
                 final cubit = context.read<DeudasCubit>();
-                await context.push<bool>(Rutas.nuevoMovimiento(TipoMovimiento.pagoDeuda, deudaId: deuda.id));
-                cubit.cargar();
+                final guardado = await mostrarModalNuevoMovimiento(
+                  context,
+                  tipo: TipoMovimiento.pagoDeuda,
+                  deudaId: deuda.id,
+                );
+                if (guardado == true && context.mounted) {
+                  avisar(context, 'Pago registrado');
+                  cubit.cargar();
+                }
               },
               style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
-              icon: const Icon(Icons.payments_outlined),
+              icon: const Icon(Icons.payments_rounded),
               label: const Text('Registrar pago'),
             ),
           ),

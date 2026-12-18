@@ -6,6 +6,7 @@ import '../../../../core/bloc/async_state.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/usecase/usecase.dart';
 import '../../../../core/widgets/async_view.dart';
+import '../../../../core/widgets/componentes.dart';
 import '../../../auth/domain/entities/perfil.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../categorias/presentation/widgets/categorias_editor.dart';
@@ -129,12 +130,14 @@ class _AsistentePageState extends State<AsistentePage> {
               style: t.bodyLarge?.copyWith(color: AppColors.textoSecundario),
             ),
             const SizedBox(height: 20),
-            const _PuntoBienvenida(Icons.payments_outlined, 'Cuéntanos cuánto ingresa cada mes.'),
-            const _PuntoBienvenida(Icons.volunteer_activism_outlined, 'Elige cuánto apartas para Dios.'),
-            const _PuntoBienvenida(Icons.category_outlined, 'Ajusta tus categorías y presupuestos.'),
+            const _PuntoBienvenida(Icons.payments_rounded, 'Cuéntanos cuánto ingresa cada mes.'),
+            const _PuntoBienvenida(Icons.volunteer_activism_rounded, 'Elige cuánto apartas para Dios.'),
+            const _PuntoBienvenida(Icons.category_rounded, 'Ajusta tus categorías y presupuestos.'),
             const SizedBox(height: 20),
-            Text('¿Quién de vosotros, queriendo edificar una torre, no se sienta primero y calcula los gastos?\nLucas 14:28',
-                style: t.bodySmall?.copyWith(color: AppColors.terracota, fontStyle: FontStyle.italic)),
+            const PergaminoVersiculo(
+              texto: '¿Quién de vosotros, queriendo edificar una torre, no se sienta primero y calcula los gastos?',
+              cita: 'Lucas 14:28',
+            ),
           ],
         1 => [
             Text('Agrega tus fuentes de ingreso con un monto mensual aproximado. Puedes cambiarlas cuando quieras.',

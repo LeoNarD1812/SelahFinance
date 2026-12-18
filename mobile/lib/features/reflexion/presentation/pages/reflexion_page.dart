@@ -111,11 +111,10 @@ class _ContenidoState extends State<_Contenido> {
               ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
               : const Text('Guardar mi reflexión'),
         ),
-        const SizedBox(height: 24),
-        Center(
-          child: Text('Acuérdate del día de reposo para santificarlo.\nÉxodo 20:8',
-              textAlign: TextAlign.center,
-              style: t.bodySmall?.copyWith(color: AppColors.terracota, fontStyle: FontStyle.italic)),
+        const SizedBox(height: 20),
+        const PergaminoVersiculo(
+          texto: 'Acuérdate del día de reposo para santificarlo.',
+          cita: 'Éxodo 20:8',
         ),
       ],
     );

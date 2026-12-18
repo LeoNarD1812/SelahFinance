@@ -18,10 +18,10 @@ class NotificacionesPage extends StatelessWidget {
 
   IconData _icono(Notificacion n) => switch (n.tipo) {
         'PRESUPUESTO_EXCEDIDO' => Icons.warning_amber_rounded,
-        'CUOTA_DEUDA' => Icons.credit_card_outlined,
-        'DIEZMO_PENDIENTE' => Icons.volunteer_activism_outlined,
-        'REFLEXION_SABADO' => Icons.wb_twilight_outlined,
-        'RESUMEN_SEMANAL' => Icons.insights_outlined,
+        'CUOTA_DEUDA' => Icons.credit_card_rounded,
+        'DIEZMO_PENDIENTE' => Icons.volunteer_activism_rounded,
+        'REFLEXION_SABADO' => Icons.wb_twilight_rounded,
+        'RESUMEN_SEMANAL' => Icons.insights_rounded,
         _ => Icons.notifications_none_rounded,
       };
 
@@ -66,7 +66,7 @@ class NotificacionesPage extends StatelessWidget {
               return ListView(
                 children: const [
                   SizedBox(height: 120),
-                  MensajeCentrado(icono: Icons.notifications_off_outlined, texto: 'No tienes avisos por ahora.'),
+                  MensajeCentrado(icono: Icons.notifications_off_rounded, texto: 'No tienes avisos por ahora.'),
                 ],
               );
             }

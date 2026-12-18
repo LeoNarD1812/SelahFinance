@@ -1,4 +1,4 @@
-# Blueprint de Render: crea la API (Docker) y la base PostgreSQL con un solo clic.
+# Blueprint de Render: crea la API (Docker) en plan gratuito conectada a PostgreSQL externo en Neon.
 # Render > New > Blueprint > elegir este repositorio. Docs: docs/despliegue-render.md
 services:
   - type: web
@@ -6,31 +6,28 @@ services:
     runtime: docker
     rootDir: backend          # ahí está el Dockerfile
     plan: free
-    region: oregon            # debe ser la misma región que la base de datos
+    region: oregon
     healthCheckPath: /actuator/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE
-        value: demo           # siembra cuentas de demostración; cambia a "prod" para registro libre
+        value: prod           # producción sin datos demo; crea el primer admin con SELAH_ADMIN_*
       - key: JWT_SECRET
         generateValue: true   # Render genera un secreto aleatorio y lo guarda
       - key: SELAH_CLAVE_CIFRADO
         generateValue: true
       - key: JWT_EXPIRACION
         value: PT12H
-      - key: DB_HOST
-        fromDatabase: { name: selah-db, property: host }
-      - key: DB_PORT
-        fromDatabase: { name: selah-db, property: port }
-      - key: DB_NAME
-        fromDatabase: { name: selah-db, property: database }
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+        value: "3"
+      - key: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+        value: "1"
+      - key: DB_URL
+        sync: false           # ej: jdbc:postgresql://HOST_NEON:5432/neondb?sslmode=require
       - key: DB_USER
-        fromDatabase: { name: selah-db, property: user }
+        sync: false
       - key: DB_PASSWORD
-        fromDatabase: { name: selah-db, property: password }
-
-databases:
-  - name: selah-db
-    plan: free                # la base gratuita caduca a los 30 días
-    region: oregon
-    databaseName: selah_finance
-    user: selah
+        sync: false
+      - key: SELAH_ADMIN_EMAIL
+        sync: false           # correo del primer administrador
+      - key: SELAH_ADMIN_PASSWORD
+        sync: false           # contraseña inicial (la app pedirá cambiarla al primer ingreso)
