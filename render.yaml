@@ -21,6 +21,10 @@ services:
         value: "3"
       - key: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
         value: "1"
+      - key: SPRINGDOC_API_DOCS_ENABLED
+        value: "false"
+      - key: SPRINGDOC_SWAGGER_UI_ENABLED
+        value: "false"
       - key: DB_URL
         sync: false           # ej: jdbc:postgresql://HOST_NEON:5432/neondb?sslmode=require
       - key: DB_USER
